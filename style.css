@@ -1,0 +1,350 @@
+/* ========================================
+   GENERAL SETTINGS
+======================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --pink: #e98ba9;
+    --hot-pink: #d95782;
+    --light-pink: #fff0f5;
+
+    --white: #fffdfd;
+
+    --khaki: #b8aa87;
+    --dark-khaki: #71684e;
+
+    --text: #4d3e42;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    font-family: "DM Sans", sans-serif;
+
+    color: var(--text);
+
+    background:
+        radial-gradient(
+            circle at 15% 15%,
+            rgba(233, 139, 169, 0.28),
+            transparent 28%
+        ),
+
+        radial-gradient(
+            circle at 85% 85%,
+            rgba(184, 170, 135, 0.25),
+            transparent 30%
+        ),
+
+        linear-gradient(
+            135deg,
+            #fff8fa,
+            #f7f0e5
+        );
+}
+
+
+/* ========================================
+   MAIN
+======================================== */
+
+main {
+    min-height: 100vh;
+    position: relative;
+}
+
+
+/* ========================================
+   PAGES
+======================================== */
+
+.page {
+    display: none;
+
+    min-height: 100vh;
+    width: 100%;
+
+    padding: 28px 18px;
+
+    align-items: center;
+    justify-content: center;
+
+    animation: fadeIn 0.7s ease;
+}
+
+.page.active {
+    display: flex;
+}
+
+
+/* ========================================
+   GENERAL CONTAINERS
+======================================== */
+
+.hero-card,
+.content,
+.letter-card,
+.wish-card {
+    width: min(940px, 100%);
+    text-align: center;
+}
+
+
+/* ========================================
+   INTRO CARD
+======================================== */
+
+.hero-card {
+
+    padding: 44px 24px;
+
+    border: 1px solid rgba(255, 255, 255, 0.9);
+
+    border-radius: 35px;
+
+    background: rgba(255, 255, 255, 0.72);
+
+    box-shadow:
+        0 25px 70px rgba(110, 84, 70, 0.14);
+
+    backdrop-filter: blur(12px);
+}
+
+
+/* ========================================
+   SMALL TEXT
+======================================== */
+
+.tiny {
+
+    color: var(--dark-khaki);
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    font-size: 0.72rem;
+
+    font-weight: 600;
+
+    margin-bottom: 12px;
+}
+
+
+/* ========================================
+   HEADINGS
+======================================== */
+
+h1,
+h2 {
+
+    font-family: "Playfair Display", serif;
+
+}
+
+
+h1 {
+
+    font-size: clamp(
+        2.5rem,
+        7vw,
+        5rem
+    );
+
+    line-height: 1.05;
+}
+
+
+h1 span,
+h2 span {
+
+    color: var(--hot-pink);
+
+}
+
+
+.subtitle {
+
+    margin: 18px auto 0;
+
+    color: #806e73;
+
+    max-width: 500px;
+
+}
+/* ========================================
+   ANIMATIONS
+======================================== */
+
+@keyframes fadeIn {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(18px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+}
+
+
+@keyframes flicker {
+
+    from {
+
+        transform:
+            rotate(-48deg)
+            scale(0.9);
+
+    }
+
+    to {
+
+        transform:
+            rotate(-40deg)
+            scale(1.08);
+
+    }
+}
+
+
+@keyframes heartbeat {
+
+    0%,
+    100% {
+
+        transform:
+            scale(1);
+
+    }
+
+    50% {
+
+        transform:
+            scale(1.12);
+
+    }
+}
+
+
+@keyframes float {
+
+    from {
+
+        transform:
+            translateY(0);
+
+    }
+
+    50% {
+
+        transform:
+            translateY(-25px);
+
+    }
+
+    to {
+
+        transform:
+            translateY(0);
+
+    }
+}
+
+
+@keyframes fall {
+
+    to {
+
+        transform:
+            translateY(110vh)
+            rotate(720deg);
+
+        opacity: 0;
+
+    }
+}
+
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 750px) {
+
+    .photo-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+
+    .photo img {
+
+        height: 260px;
+
+    }
+
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 480px) {
+
+    .hero-card {
+
+        padding:
+            35px 16px;
+
+    }
+
+
+    .photo-grid {
+
+        gap: 10px;
+
+    }
+
+
+    .photo img {
+
+        height: 220px;
+
+    }
+
+
+    .letter-card {
+
+        padding:
+            35px 20px;
+
+    }
+
+
+    .message {
+
+        font-size: 0.93rem;
+
+    }
+    
+}  
